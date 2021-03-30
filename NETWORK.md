@@ -1,0 +1,94 @@
+# 如何使用wifi
+
+## AP模式
+将wifi作为AP模式供其他wifi设备连接
+
+### 修改配置
+
+#### 无密码模式
+
+```
+uci set wireless.wlan0.ssid='WT-AP'
+uci set wireless.wlan0.encryption='none'
+uci set wireless.wlan0.disabled=0
+uci set wireless.wisp0.disabled=1
+uci commit wireless
+```
+
+#### 有密码模式
+
+```
+uci set wireless.wlan0.ssid='WT-AP'
+uci set wireless.wlan0.encryption='mixed-psk'
+uci set wireless.wlan0.key='12345678'
+uci set wireless.wlan0.disabled=0
+uci set wireless.wisp0.disabled=1
+uci commit wireless
+```
+
+### 生效配置
+
+```
+wifi
+```
+
+## STA模式
+将wifi作为sta模式连接其他AP
+
+### 修改配置
+
+#### 无密码模式
+
+```
+uci set wireless.wisp0.ssid='WT-AP'
+uci set wireless.wisp0.encryption='none'
+uci set wireless.wisp0.disabled=0
+uci set wireless.wlan0.disabled=1
+uci set wireless.wlan0.disabled=1
+uci set network.wisp0.disabled=0
+uci commit wireless
+uci commit network
+```
+
+#### 有密码模式
+
+```
+uci set wireless.wisp0.ssid='WT-AP'
+uci set wireless.wisp0.encryption='mixed-psk'
+uci set wireless.wisp0.key='12345678'
+uci set wireless.wisp0.disabled=0
+uci set wireless.wlan0.disabled=1
+uci set wireless.wlan0.disabled=1
+uci set network.wisp0.disabled=0
+uci commit wireless
+uci commit network
+```
+
+### 生效配置
+
+```
+wifi
+ifup -w wisp0
+```
+
+## 备注
+|名字|描述|
+|:---|---|
+|ssid |无线名称|
+|encryption|加密方式|
+|key|密钥|
+|disabled|1为关闭，0位开启|
+
+# 如何使用有线
+默认有线作为LAN口使用
+
+## 连接外网
+
+```
+uci set network.lan.proto=dhcp
+uci commit network
+/etc/init.d/network restart
+```
+
+# 参考
+可参考[openwrt-network](https://openwrt.org/docs/guide-user/network/start)
