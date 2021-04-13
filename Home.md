@@ -12,4 +12,5 @@
 
 - [环境搭建](ENV)
 - [网络使用](NETWORK)
+- [开机LOGO](LOGO)
 
