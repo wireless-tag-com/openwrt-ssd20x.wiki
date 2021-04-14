@@ -79,6 +79,27 @@ ifup -w wisp0
 |key|密钥|
 |disabled|1为关闭，0位开启|
 
+## 工具使用
+参考https://openwrt.org/docs/guide-user/network/wifi/wireless-tool/wireless.utilities
+
+### 获取接口信息
+
+```
+iwinfo wlan0 info
+```
+
+### 获取扫描结果
+
+```
+iwinfo wlan0 scan
+```
+
+### 获取AP模式下STA客户端
+
+```
+iwinfo wlan0 assoclist
+```
+
 # 如何使用有线
 默认有线作为LAN口使用
 
