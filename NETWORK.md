@@ -112,9 +112,9 @@ uci commit network
 ```
 
 ## 网口热插拔事件
-当插拔网线时，会有一个hotplug事件产生，将自动执行/etc/hotplug.d/phy/目录下的脚本。
-参数：
-ACTION：linkdown/linkup，linkdown表示网线断了，linkup表示网线插上
+当插拔网线时，会有一个hotplug事件产生，将自动执行/etc/hotplug.d/phy/目录下的脚本。<br>
+参数：<br>
+ACTION：linkdown/linkup，linkdown表示网线断了，linkup表示网线插上<br>
 IFNAME：eth0/eth1，当网口板子只有eth0设备
 
 # 如何使用4G
