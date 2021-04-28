@@ -111,5 +111,27 @@ uci commit network
 /etc/init.d/network restart
 ```
 
+# 如何使用4G
+默认USB连接到4G模组AIR724
+
+## 切换成USB接口
+由于默认USB连接到4G模组AIR724，可以通过如下方法将USB当做外置接口使用，关闭4G。
+
+```
+uci set network.lte.usbmode=usb
+uci set network.lte.disabled=1
+uci commit network
+/etc/init.d/lte restart
+```
+
+## 切换成4G
+
+```
+uci set network.lte.usbmode=lte
+uci set network.lte.disabled=0
+uci commit network
+/etc/init.d/lte restart
+```
+
 # 参考
 可参考[openwrt-network](https://openwrt.org/docs/guide-user/network/start)
