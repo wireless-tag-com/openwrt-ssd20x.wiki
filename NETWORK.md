@@ -111,6 +111,12 @@ uci commit network
 /etc/init.d/network restart
 ```
 
+## 网口热插拔事件
+当插拔网线时，会有一个hotplug事件产生，将自动执行/etc/hotplug.d/phy/目录下的脚本。
+参数：
+ACTION：linkdown/linkup，linkdown表示网线断了，linkup表示网线插上
+IFNAME：eth0/eth1，当网口板子只有eth0设备
+
 # 如何使用4G
 默认USB连接到4G模组AIR724
 
